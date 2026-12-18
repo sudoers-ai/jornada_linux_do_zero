@@ -1,0 +1,63 @@
+# ==========================================================================
+# Linux do zero - atalhos
+#
+#   make ajuda      lista tudo
+#
+# Cada alvo e um botao na aba Comandos da Jornada. Os scripts estao em scripts/.
+# O Linux roda num container (linux_do_zero), sem porta aberta na sua maquina:
+# voce entra nele com make terminal, e a conferencia olha a sua pasta /trabalho.
+# ==========================================================================
+.DEFAULT_GOAL := ajuda
+SHELL := /bin/bash
+CONTAINER := linux_do_zero
+
+.PHONY: ajuda subir parar terminal conferir status limpar cenario dica cenarios testar-trilha testar-cenarios testar-dicas
+
+ajuda:       ## mostra esta ajuda
+	@echo ""
+	@echo "  Linux do zero"
+	@echo "  ---------------------------------------------------------------"
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-16s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+
+# ------------------------------------------------------------------ o Linux
+subir:       ## sobe o seu Linux e espera ele ficar pronto (na primeira vez, monta a imagem)
+	@bash scripts/subir.sh
+
+parar:       ## para o seu Linux; o que esta em /trabalho fica guardado para o proximo make subir
+	@docker compose down
+	@echo -e "\033[92m✅ Linux parado.\033[0m O seu /trabalho fica guardado: make subir volta de onde parou."
+
+terminal:    ## entra no seu Linux (um bash em /trabalho); saia com exit
+	@bash scripts/terminal.sh
+
+# ------------------------------------------------------------------ trilha
+conferir:    ## fiz certo? uma etapa (make conferir e=1) ou um chamado (make conferir c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(e); fi
+
+status:      ## onde eu parei? o Linux, as etapas e os chamados
+	@bash scripts/status.sh
+
+limpar:      ## APAGA o seu trabalho (a pasta /trabalho) e o container, para recomecar do zero
+	@bash scripts/limpar.sh
+
+# ---------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+testar-trilha:   ## (manutencao) cada etapa reprova sem a resposta; s=PASTA confere que aprova com PASTA/eN.sh
+	@bash scripts/testar_trilha.sh $(s)
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/testar_cenarios.sh $(s)
+
+testar-dicas:    ## (manutencao) segue a dica 3 de cada chamado ao pe da letra e confere (c=s1 so um)
+	@bash scripts/testar_dicas.sh $(c)

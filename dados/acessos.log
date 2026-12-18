@@ -1,0 +1,11 @@
+2026-03-10 00:01:12 INFO  carga iniciada
+2026-03-10 00:01:13 INFO  lendo arquivo vendas.csv
+2026-03-10 00:02:40 WARN  linha 14 com valor vazio, ignorada
+2026-03-10 00:03:05 INFO  28 linhas lidas
+2026-03-10 00:03:06 ERRO  falha ao conectar no banco (tentativa 1)
+2026-03-10 00:03:16 ERRO  falha ao conectar no banco (tentativa 2)
+2026-03-10 00:03:26 INFO  conexao restabelecida
+2026-03-10 00:04:00 INFO  gravando no banco
+2026-03-10 00:04:50 WARN  gravacao lenta: 50s
+2026-03-10 00:05:10 ERRO  registro 22 duplicado, descartado
+2026-03-10 00:05:30 INFO  carga concluida

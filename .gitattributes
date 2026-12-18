@@ -1,0 +1,2 @@
+# scripts, dados e Makefile sempre com fim de linha do Linux (o bash e o make do WSL agradecem)
+* text=auto eol=lf

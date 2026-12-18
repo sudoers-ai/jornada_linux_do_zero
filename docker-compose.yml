@@ -1,0 +1,28 @@
+# ==========================================================================
+# Linux do zero: um container Debian leve, só para você.
+#
+# Nenhuma porta fica aberta na sua máquina. Você entra no Linux com
+# make terminal (um docker exec), e a conferência olha a sua pasta /trabalho
+# por dentro. O nome do projeto (jornada_linux_do_zero) é próprio, para não
+# bater com outro container seu.
+# ==========================================================================
+name: jornada_linux_do_zero
+
+services:
+  linux:
+    build: .
+    image: jornada_linux_do_zero
+    container_name: linux_do_zero
+    command: ["sleep", "infinity"]
+    working_dir: /trabalho
+    volumes:
+      - trabalho:/trabalho          # o seu trabalho, guardado entre um make subir e outro
+      - ./dados:/curso:ro           # os dados do curso, só para leitura
+    healthcheck:
+      test: ["CMD-SHELL", "test -d /trabalho"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  trabalho:

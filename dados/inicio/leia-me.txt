@@ -1,0 +1,2 @@
+Baixados da carga mensal.
+Separe os .csv na pasta csv/ e o .log na pasta logs/.
