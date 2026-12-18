@@ -142,8 +142,9 @@ mais íngreme): 📺 [Linux (2.13) - Usando o VIM](https://www.youtube.com/watch
 
 ### 📦 Instalar programas
 
-No Debian (o seu Linux), programas se instalam com o `apt`: `sudo apt update` e depois
-`sudo apt install -y NOME`. 📺 [Linux (3.22) - Brincando com o Gerenciador de Pacotes](https://www.youtube.com/watch?v=t_HiDC4IDT8&list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC) (7 min).
+No Debian (o seu Linux), programas se instalam com o `apt`. Dentro do contêiner você já é o
+administrador (o usuário `root`), então não precisa de `sudo`: `apt update` e depois
+`apt install -y NOME`. 📺 [Linux (3.22) - Brincando com o Gerenciador de Pacotes](https://www.youtube.com/watch?v=t_HiDC4IDT8&list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC) (7 min).
 
 ### 🔐 Acessar outra máquina (ssh)
 

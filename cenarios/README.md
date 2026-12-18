@@ -26,8 +26,7 @@ Regras:
 ## O esperado
 
 Alguns chamados comparam o conteúdo de um arquivo com um hash guardado (`md5`), para a resposta não
-ficar no repositório, que é público. As respostas e as soluções ficam fora dele (no MBA, em
-`jornada_mba/solucoes/jornada_linux_do_zero/`).
+ficar no repositório, que é público. As respostas e as soluções ficam fora dele.
 
 ## Testar
 
