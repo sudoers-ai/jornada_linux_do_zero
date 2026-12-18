@@ -12,7 +12,7 @@ name: jornada_linux_do_zero
 
 services:
   linux:
-    image: ghcr.io/sudoers-ai/liga-linux:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-linux:${FAMILIA:-2027.1}
     container_name: linux_do_zero
     command: ["sleep", "infinity"]
     working_dir: /trabalho

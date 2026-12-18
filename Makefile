@@ -22,7 +22,7 @@ include liga.mk
 SHELL := /bin/bash
 CONTAINER := linux_do_zero
 
-.PHONY: ajuda subir parar terminal conferir status limpar cenario dica cenarios \
+.PHONY: guarda-apagar ajuda subir parar terminal conferir status limpar cenario dica cenarios \
         testar-trilha testar-cenarios testar-dicas testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -80,12 +80,21 @@ testar-cenarios:   ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA 
 testar-dicas:      ## (manutencao) segue a dica 3 de cada chamado ao pe da letra e confere (c=s1 so um)
 	@bash scripts/testar_dicas.sh $(c)
 
-testar-sem-solucao: subir   ## (provas) as etapas e os chamados reprovam sem resposta + a sentinela
+# Guarda: a prova publica apaga e refaz o seu trabalho (chamados/, .cenarios/ e a pasta /trabalho do laboratório) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz chamados/, .cenarios/ e a pasta /trabalho do laboratório."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir   ## (provas) as etapas e os chamados reprovam sem resposta + a sentinela
 	@bash scripts/testar_trilha.sh
 	@bash scripts/testar_cenarios.sh
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: subir   ## (provas privadas) com SOLUCOES=<pasta>: as solucoes aprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/testar_trilha.sh "$(SOLUCOES)"
 	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
