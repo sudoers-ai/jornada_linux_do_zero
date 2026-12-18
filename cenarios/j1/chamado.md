@@ -1,6 +1,6 @@
 # A carga de ontem sumiu na pasta de downloads
 
-**De:** Rafa, do time de dados
+**De:** Bianca, de Dados & BI
 
 > Baixei um monte de coisa ontem e agora preciso da carga de pedidos de ontem (9 de março),
 > o arquivo `pedidos-2026-03-09.csv`. Ele está em algum lugar dentro de `deposito/`, no meio

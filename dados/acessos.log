@@ -1,11 +1,29 @@
-2026-03-10 00:01:12 INFO  carga iniciada
-2026-03-10 00:01:13 INFO  lendo arquivo vendas.csv
-2026-03-10 00:02:40 WARN  linha 14 com valor vazio, ignorada
-2026-03-10 00:03:05 INFO  28 linhas lidas
-2026-03-10 00:03:06 ERRO  falha ao conectar no banco (tentativa 1)
-2026-03-10 00:03:16 ERRO  falha ao conectar no banco (tentativa 2)
-2026-03-10 00:03:26 INFO  conexao restabelecida
-2026-03-10 00:04:00 INFO  gravando no banco
-2026-03-10 00:04:50 WARN  gravacao lenta: 50s
-2026-03-10 00:05:10 ERRO  registro 22 duplicado, descartado
-2026-03-10 00:05:30 INFO  carga concluida
+2026-03-07 20:01:26 INFO sessao=s35-1 adicionou ao carrinho o produto 128
+2026-03-09 12:37:42 WARN sessao=s31-3 busca no catalogo (lenta: 25805ms)
+2026-03-09 14:18:00 INFO sessao=s26-2 abriu a loja
+2026-03-10 06:46:15 INFO sessao=s17-1 viu o produto 94
+2026-03-11 02:25:47 INFO sessao=s27-0 busca no catalogo
+2026-03-11 15:18:11 ERRO sessao=s1-0 viu o produto 110 (erro 500 ao carregar a pagina)
+2026-03-13 15:17:27 INFO sessao=s15-0 comprou
+2026-03-14 10:27:48 ERRO sessao=s38-0 abriu a loja (erro 500 ao carregar a pagina)
+2026-03-14 10:40:58 INFO sessao=s16-1 removeu do carrinho o produto 83
+2026-03-14 10:59:46 INFO sessao=s28-2 removeu do carrinho o produto 151
+2026-03-14 18:15:48 WARN sessao=s2-2 busca no catalogo (lenta: 25690ms)
+2026-03-15 20:22:16 INFO sessao=s18-1 comprou
+2026-03-16 18:50:53 INFO sessao=s9-3 comprou
+2026-03-17 03:49:59 INFO sessao=s31-2 comprou
+2026-03-17 10:40:08 WARN sessao=s33-0 busca no catalogo (lenta: 27105ms)
+2026-03-18 06:25:52 INFO sessao=s15-5 adicionou ao carrinho o produto 96
+2026-03-19 15:10:18 INFO sessao=s9-1 adicionou ao carrinho o produto 141
+2026-03-20 05:21:47 INFO sessao=s8-0 removeu do carrinho o produto 157
+2026-03-20 07:14:52 INFO sessao=s34-0 removeu do carrinho o produto 122
+2026-03-20 08:43:29 INFO sessao=s13-0 viu o produto 156
+2026-03-20 14:02:02 INFO sessao=s36-1 adicionou ao carrinho o produto 117
+2026-03-22 10:57:26 ERRO sessao=s5-1 removeu do carrinho o produto 143 (erro 500 ao carregar a pagina)
+2026-03-22 11:21:23 INFO sessao=s16-1 adicionou ao carrinho o produto 177
+2026-03-23 03:11:58 INFO sessao=s26-3 abriu a loja
+2026-03-24 08:39:23 INFO sessao=s3-0 removeu do carrinho o produto 104
+2026-03-26 23:11:33 INFO sessao=s24-1 viu o produto 163
+2026-03-30 03:17:38 INFO sessao=s17-1 busca no catalogo
+2026-03-30 17:05:35 INFO sessao=s10-2 comprou
+2026-03-30 22:59:18 ERRO sessao=s36-0 abriu a loja (erro 500 ao carregar a pagina)

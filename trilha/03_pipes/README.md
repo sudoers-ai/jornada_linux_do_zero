@@ -14,7 +14,7 @@ abrir planilha nenhuma. Nesta etapa você conta quantas vendas cada estado teve.
 
 ## Passo a passo
 
-Entre no seu Linux com `make terminal`. O arquivo é `/curso/vendas.csv` (colunas: `data,uf,produto,valor`).
+Entre no seu Linux com `make terminal`. O arquivo é `/curso/vendas.csv` (colunas: `data,uf,valor`).
 
 **1. O pipe liga dois comandos.** O `|` pega a saída da esquerda e entrega para o comando da
 direita. Veja só as cinco primeiras UFs do arquivo:

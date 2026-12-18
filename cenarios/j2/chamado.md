@@ -1,6 +1,6 @@
 # Quantos pedidos deram erro na carga da noite?
 
-**De:** Dani, da operação
+**De:** Paulo, da Logística
 
 > A carga da madrugada deixou um log em `app.log`. A chefe quer saber quantas linhas deram
 > **ERRO**, para decidir se a gente reprocessa. Conta pra mim? Não precisa dizer quais, só quantas.

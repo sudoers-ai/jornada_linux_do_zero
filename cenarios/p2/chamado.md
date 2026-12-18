@@ -1,6 +1,6 @@
 # A configuração não pode ficar escrita dentro do script
 
-**De:** Marta, que cuida da segurança
+**De:** Marta, da Prevenção a Fraude
 
 > O script `carga.sh` tem o ambiente (`producao`) escrito dentro dele. Hoje é "produção",
 > amanhã é "teste", e ninguém vai querer editar o script toda vez — fora que coisa de configuração

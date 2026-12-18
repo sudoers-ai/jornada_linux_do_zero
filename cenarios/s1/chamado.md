@@ -1,6 +1,6 @@
 # O sistema antigo exporta com ponto e vírgula
 
-**De:** Tati, da integração
+**De:** Mariana, da Plataforma de Dados
 
 > Todo mês o sistema antigo cospe uns CSVs separados por **ponto e vírgula** (`;`), e a nossa
 > ferramenta só lê separado por **vírgula** (`,`). São seis arquivos na pasta `export/`.

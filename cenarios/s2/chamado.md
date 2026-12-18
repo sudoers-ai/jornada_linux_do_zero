@@ -1,6 +1,6 @@
 # O faturamento por estado, somado
 
-**De:** Nina, do financeiro
+**De:** Rafaela, da Controladoria
 
 > Preciso do **faturamento por estado**: para cada UF, a soma dos valores de `vendas.csv`.
 > E já me entrega ordenado, do estado que mais faturou para o que menos faturou. Pode ser num

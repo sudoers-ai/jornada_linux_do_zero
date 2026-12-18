@@ -1,6 +1,8 @@
 # ==========================================================================
 # Linux do zero: um container Debian leve, só para você.
 #
+# A imagem vem pronta da Jornada (ghcr.io/sudoers-ai/liga-linux), na versão da
+# família fixada em liga.versao (make instalar baixa; make atualizar troca).
 # Nenhuma porta fica aberta na sua máquina. Você entra no Linux com
 # make terminal (um docker exec), e a conferência olha a sua pasta /trabalho
 # por dentro. O nome do projeto (jornada_linux_do_zero) é próprio, para não
@@ -10,8 +12,7 @@ name: jornada_linux_do_zero
 
 services:
   linux:
-    build: .
-    image: jornada_linux_do_zero
+    image: ghcr.io/sudoers-ai/liga-linux:${FAMILIA}
     container_name: linux_do_zero
     command: ["sleep", "infinity"]
     working_dir: /trabalho
