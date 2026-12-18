@@ -21,7 +21,8 @@ arquivos (`mv`) — e arruma, de verdade, uma pasta de downloads bagunçada.
 make subir
 ```
 
-Na primeira vez, o Docker monta a sua imagem: pode levar alguns minutos. No fim, **✅ Linux no ar**.
+Se é a primeira vez, rode antes `make instalar` (baixa a imagem pronta). No fim de `make subir`,
+**✅ Linux no ar**.
 
 **2. Entre no seu Linux:**
 

@@ -38,6 +38,10 @@ lento.
 Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-started`). Mac:
 `xcode-select --install` traz o `git` e o `make`, e instale o **Docker Desktop**.
 
+> **Espaço e memória:** o seu Linux usa a imagem `liga-linux` da Jornada (~210 MB em disco, baixada
+> uma vez). Rodando, o container ocupa pouca memória (uns 50 MB): qualquer computador que rode o
+> Docker dá conta.
+
 ## ▶️ Começando em 5 minutos
 
 **1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
@@ -47,19 +51,27 @@ git clone https://github.com/sudoers-ai/jornada_linux_do_zero.git
 cd jornada_linux_do_zero
 ```
 
-**2. Suba o seu Linux:**
+**2. Instale as ferramentas da Jornada** (só na primeira vez):
+
+```bash
+make instalar
+```
+
+Isso baixa a imagem pronta do seu Linux (um Debian leve com o `ps`, o `cron`, o `nano` e o
+`less` já instalados). Depois fica guardado no seu computador.
+
+**3. Suba o seu Linux:**
 
 ```bash
 make subir
 ```
 
-Na primeira vez, o Docker monta a sua imagem (baixa um Debian leve e instala o `ps`, o `cron`, o
-`nano` e o `less`): pode levar alguns minutos. No fim, **✅ Linux no ar**.
+No fim, **✅ Linux no ar**.
 
 > **Se deu errado:** "O Docker não está respondendo" quer dizer que o Docker está fechado. No Windows
 > e no Mac, abra o Docker Desktop; no Linux, `sudo service docker start`. Depois, `make subir` de novo.
 
-**3. Entre no seu Linux:**
+**4. Entre no seu Linux:**
 
 ```bash
 make terminal
@@ -68,7 +80,7 @@ make terminal
 Você está dentro do seu Linux, na pasta `/trabalho` (os dados do curso ficam em `/curso`, só
 leitura). Para sair, `exit`. Nada do que você fizer aqui sai para fora do container.
 
-**4. Siga a trilha**, uma etapa por vez.
+**5. Siga a trilha**, uma etapa por vez.
 
 > 📺 **Para começar** (opcional): [Do SQL ao Machine Learning: sua Jornada em Dados](https://www.youtube.com/watch?v=aQd5_vcn18U&list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC) (2 min),
 > a abertura da playlist **[Curso de Linux para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC)**.
@@ -127,12 +139,18 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 | Comando | O que faz |
 |---|---|
 | `make ajuda` | lista todos os comandos |
+| `make instalar` | baixa a imagem pronta da Jornada (só na primeira vez) |
 | `make subir` | sobe o seu Linux |
 | `make terminal` | entra no seu Linux (saia com `exit`) |
 | `make parar` | para o Linux; o seu `/trabalho` fica guardado |
 | `make status` | onde eu parei? |
 | `make conferir e=N` | fiz certo? |
 | `make limpar` | **apaga** o seu Linux e o `/trabalho`, para recomeçar do zero |
+| `make atualizar` | troca para uma versão nova das ferramentas (feche os chamados abertos antes) |
+
+> **Versão nova?** Se um dia aparecer "há versão nova", é porque a Jornada melhorou as ferramentas.
+> Enquanto você estiver no meio de um desafio, nada muda. Quando quiser atualizar, feche os desafios
+> abertos e rode `make atualizar`.
 
 ### ✍️ Editar arquivo no terminal
 
@@ -162,3 +180,15 @@ Fora do "do zero", mas na mesma playlist, para quem quiser se aprofundar em serv
 ---
 
 # ➡️ Comece em [trilha/01_navegar/README.md](./trilha/01_navegar/README.md)
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos sobre o sistema operacional e o software livre.
+
+**Sistema operacional e software livre**
+
+- [Como o sistema operacional agrupa os bytes em blocos   Dados e Estruturas de Dados](https://www.youtube.com/shorts/t5ynF5pY3To)
+- [Programa Livre  Conhecimento Aberto para o Futuro](https://www.youtube.com/shorts/I2GFWTVzZ6s)
+- [Por que o Movimento de Software Livre é essencial para o futuro dos usuários de programas](https://www.youtube.com/shorts/3brraRtdZS4)
+<!-- videos:fim apoio -->

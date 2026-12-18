@@ -1,6 +1,6 @@
 # O relatório só pode ter as vendas de SP
 
-**De:** Bia, do comercial
+**De:** Eduardo, da Diretoria Comercial
 
 > Vou apresentar as vendas de **São Paulo** para a diretoria. Tenho o arquivo `vendas.csv` com
 > tudo, de todos os estados. Me manda um `sp.csv` só com o cabeçalho e as linhas de SP, sem

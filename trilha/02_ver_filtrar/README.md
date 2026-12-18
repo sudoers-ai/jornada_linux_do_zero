@@ -5,8 +5,8 @@
 ## Por que esta etapa
 
 Um arquivo de dados costuma ser grande demais para abrir inteiro. No terminal você espia o começo,
-o fim, conta as linhas e **filtra** só o que interessa — sem abrir nada. Nesta etapa você usa um log
-de verdade e tira dele só as linhas de erro.
+o fim, conta as linhas e **filtra** só o que interessa — sem abrir nada. Nesta etapa você usa o log
+de acessos do site da loja e tira dele só as linhas de erro.
 
 > 📺 **Para assistir antes** (opcional). Na playlist **[Curso de Linux para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC)**, a aula desta etapa:
 >
@@ -16,7 +16,7 @@ de verdade e tira dele só as linhas de erro.
 
 Entre no seu Linux com `make terminal`. Os dados do curso estão em `/curso` (só leitura).
 
-**1. Espie o arquivo.** O log da carga está em `/curso/acessos.log`:
+**1. Espie o arquivo.** O log de acessos do site da loja está em `/curso/acessos.log`:
 
 ```bash
 head /curso/acessos.log      # as primeiras linhas

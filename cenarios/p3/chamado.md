@@ -1,6 +1,6 @@
 # O backup da madrugada não dispara
 
-**De:** Caio, da infraestrutura
+**De:** Mariana, da Plataforma de Dados
 
 > Escrevi o `backup.sh` para copiar a base toda noite, mas o agendamento nunca roda. Duas coisas:
 > o script não está com **permissão de execução**, e falta montar a linha do **cron** que dispara ele

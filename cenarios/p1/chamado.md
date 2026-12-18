@@ -1,6 +1,6 @@
 # A carga da madrugada travou e não larga a máquina
 
-**De:** Léo, de plantão
+**De:** Paulo, da Logística
 
 > O servidor está lento desde a madrugada. Parece que a carga da noite travou e ficou rodando
 > sem fim, comendo a máquina. O processo se chama `carga_madrugada_jdz`. Acha ele e encerra,

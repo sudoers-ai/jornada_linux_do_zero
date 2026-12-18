@@ -1,2 +1,5 @@
 # o que e seu: o git do curso nao acompanha
 .cenarios/
+
+# a trava de versao fixada neste computador (do liga.mk): nao vai para o git
+.liga.lock
