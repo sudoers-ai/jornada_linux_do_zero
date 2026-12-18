@@ -1,0 +1,6 @@
+lojas_norte.csv e821630c41a73bc274aad5553fd81f30
+lojas_sul.csv aa9758f3723606f83df1d20bb5073b71
+lojas_sudeste.csv a774703ba75601076a73e22a4e77ae6e
+lojas_nordeste.csv 378a619c14c91893031d388b1c0e9a7f
+lojas_centro.csv 20669b4f9dcbdb2fb70b672e9b873e73
+lojas_online.csv 3d7866052bcc4f53ff598859888d2d0a
