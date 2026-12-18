@@ -180,3 +180,15 @@ Fora do "do zero", mas na mesma playlist, para quem quiser se aprofundar em serv
 ---
 
 # ➡️ Comece em [trilha/01_navegar/README.md](./trilha/01_navegar/README.md)
+
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
+
+Cortes rápidos sobre o sistema operacional e o software livre.
+
+**Sistema operacional e software livre**
+
+- [Como o sistema operacional agrupa os bytes em blocos   Dados e Estruturas de Dados](https://www.youtube.com/shorts/t5ynF5pY3To)
+- [Programa Livre  Conhecimento Aberto para o Futuro](https://www.youtube.com/shorts/I2GFWTVzZ6s)
+- [Por que o Movimento de Software Livre é essencial para o futuro dos usuários de programas](https://www.youtube.com/shorts/3brraRtdZS4)
+<!-- videos:fim apoio -->

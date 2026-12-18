@@ -69,6 +69,7 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 # -------------------------------------------------------------- manutencao / provas
 testar-docs:       ## (manutencao) a sentinela da familia de imagens
 	@python3 checar_familia.py
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-trilha:     ## (manutencao) cada etapa reprova sem a resposta; s=PASTA confere que aprova com PASTA/eN.sh
 	@bash scripts/testar_trilha.sh $(s)
