@@ -1,5 +1,8 @@
 # 🐧 Liga Sudoers — Linux do zero
 
+> 🗺️ **Na Jornada, este curso é «O servidor que só obedece por escrito».** Você vai se virar no terminal do Linux como quem trabalha com dados se vira: achar o arquivo certo, limpar um CSV, ler o log, descobrir o processo preso e deixar a carga rodando sozinha de madrugada.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_linux_do_zero) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 > Depois dos [Primeiros passos](https://github.com/sudoers-ai/jornada_primeiros_passos.git) (o terminal,
 > o `make` e o Git) e do [SQL](https://github.com/sudoers-ai/jornada_sql_do_zero.git), o Linux do dia a
 > dia de quem trabalha com dados: achar um arquivo, limpar um CSV, ler um log, agendar a carga da
