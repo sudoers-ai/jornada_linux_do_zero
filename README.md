@@ -38,7 +38,8 @@ lento.
 
 ### 🐧 Estou no Linux ou no Mac
 
-Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-started`). Mac:
+Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-started`). Para usar o
+Docker sem `sudo`: `sudo usermod -aG docker $USER`, e depois saia da sua sessão e entre de novo. Mac:
 `xcode-select --install` traz o `git` e o `make`, e instale o **Docker Desktop**.
 
 > **Espaço e memória:** o seu Linux usa a imagem `liga-linux` da Jornada (~210 MB em disco, baixada
@@ -47,7 +48,9 @@ Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-starte
 
 ## ▶️ Começando em 5 minutos
 
-**1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal, uma linha de cada vez:
+**1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** em **Linux do zero** e depois em
+**Abrir**. Prefere o terminal, em vez do clique? Abra uma janela dele (no Windows, o **Ubuntu**, pelo
+menu Iniciar, e não o PowerShell) e digite, uma linha de cada vez:
 
 ```bash
 mkdir -p ~/jornada
@@ -58,7 +61,11 @@ cd jornada_linux_do_zero
 
 É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
-**2. Instale as ferramentas da Jornada** (só na primeira vez):
+Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
+**2. Instale as ferramentas da Jornada** (só na primeira vez). Se clicou em **Instalar**, você não
+precisa do `git clone`: digite no terminal da disciplina, dentro da Jornada. Se baixou pelo terminal,
+continue na janela do passo 1 (no Windows, o **Ubuntu**). Todos os comandos `make` são nesse lugar:
 
 ```bash
 make instalar
@@ -106,6 +113,8 @@ leitura). Para sair, `exit`. Nada do que você fizer aqui sai para fora do conta
 
 * `make status`: o seu Linux, as etapas feitas, os chamados e o próximo passo.
 * `make conferir e=N`: confere a etapa N, item por item. A última linha diz o que falta.
+
+Para a entrega contar, clique em **Conferir** no app da Jornada. O make conferir no terminal serve para você ver o que falta.
 
 ## 🚨 Chamados do dia a dia
 
