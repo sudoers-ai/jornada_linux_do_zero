@@ -25,7 +25,9 @@ case "$1" in
            cd "$FALSO_T/trabalho" && exec bash -c "$c" ;;
 esac
 FALSO
-chmod +x "$T/bin/docker"
+# a conferencia do p1 procura um processo: aqui ele nunca existe, mesmo com o p1 aberto no seu Linux
+printf '#!/bin/sh\nexit 1\n' > "$T/bin/pgrep"
+chmod +x "$T/bin/docker" "$T/bin/pgrep"
 export FALSO_T="$T" PATH="$T/bin:$PATH"
 echo primeira > "$T/boot"
 W="$T/trabalho"; cd "$T/curso" || exit 1
