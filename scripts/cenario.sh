@@ -7,7 +7,8 @@
 #                         como resolver)
 #   make conferir c=j1    resolveu? sem estragar o resto?
 #   make cenarios         os chamados: abertos, resolvidos e as dicas vistas
-#   make cenario c=0      desfaz os chamados abertos (os seus arquivos ficam)
+#   make cenario c=0      desfaz os chamados abertos (o que voce mudou fica em
+#                         /trabalho/chamados/<c>.anterior)
 #
 # Cada chamado e uma pasta em cenarios/<c>/ (veja cenarios/README.md). O problema
 # aparece em /trabalho/chamados/<c>/, dentro do seu Linux. O estado fica em
@@ -40,11 +41,32 @@ desconhecido() {
 # a pasta do chamado dentro do Linux:
 dir_chamado() { echo "/trabalho/chamados/$1"; }
 
+# ---- desfazer e abrir de novo apagam a pasta do chamado: antes, o que o aluno mudou nela e guardado
+retrato() {   # os arquivos da pasta, com conteudo e permissao
+  labq "cd '$(dir_chamado "$1")' && { find . -printf '%m %y %p\n'; find . -type f -exec md5sum {} +; } | sort"
+}
+guardar() {   # copia a pasta para <c>.anterior (.anterior2, .anterior3...), nunca por cima de outra
+  local c="$1" destino n=2
+  [ "${GUARDAR_VERSAO:-sim}" = sim ] && linux_no_ar && tem_dir "$(dir_chamado "$c")" || return 0
+  [ "$(retrato "$c")" != "$(cat "$ESTADO/$c.inicial" 2>/dev/null)" ] || return 0
+  destino="$c.anterior"
+  while labq "[ -e '/trabalho/chamados/$destino' ]"; do destino="$c.anterior$n"; n=$((n + 1)); done
+  labq "cp -a '$(dir_chamado "$c")' '/trabalho/chamados/$destino'" \
+    || recusa "Não consegui guardar a sua versão de chamados/$c. Nada foi apagado."
+  echo -e "  ${C}A versão que você tinha de chamados/$c ficou em chamados/$destino${F}"
+}
+preparar() {   # cria o problema e anota como a pasta comecou
+  guardar "$1"
+  ( CHAMADO=$1; . "cenarios/$1/abrir.sh" ) || return 1
+  retrato "$1" > "$ESTADO/$1.inicial"
+}
+
 abrir() {
   local c="$1" x feitos=""
   if [ "$c" = 0 ]; then
     for x in $(existentes); do
       [ -f "$ESTADO/$x.aberto" ] || continue
+      guardar "$x"
       ( CHAMADO=$x; . "cenarios/$x/desfazer.sh" )
       rm -f "$ESTADO/$x.aberto"; feitos="$feitos $x"
     done
@@ -54,7 +76,7 @@ abrir() {
   fi
   existe "$c" || desconhecido "$c"
   precisa_linux
-  ( CHAMADO=$c; . "cenarios/$c/abrir.sh" ) || exit 1
+  preparar "$c" || exit 1
   agora > "$ESTADO/$c.aberto"
   rm -f "$ESTADO/$c.resolvido"
   echo
@@ -71,7 +93,7 @@ reabrir() {
   local x feitos=""
   for x in $(existentes); do
     [ -f "$ESTADO/$x.aberto" ] || continue
-    ( CHAMADO=$x; . "cenarios/$x/abrir.sh" ) >/dev/null 2>&1 && feitos="$feitos $x"
+    preparar "$x" >/dev/null 2>&1 && feitos="$feitos $x"
   done
   [ -z "$feitos" ] || echo "  (os chamados abertos voltaram ao começo:$feitos)"
 }

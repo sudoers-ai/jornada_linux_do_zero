@@ -140,7 +140,7 @@ com dados:
 | `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
 | `make dica c=j1` | a próxima dica (são 3: onde olhar, o que fazer, como resolver) |
 | `make conferir c=j1` | resolveu? |
-| `make cenario c=0` | desfaz os chamados abertos (o que você criou continua lá) |
+| `make cenario c=0` | desfaz os chamados abertos (o que você mudou fica guardado em `chamados/j1.anterior`) |
 
 > 📺 Para o `p1` (processos): [Linux (4.44) - Analisando processos e recursos](https://www.youtube.com/watch?v=eJo3sgCv7aY&list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC) (7 min).
 

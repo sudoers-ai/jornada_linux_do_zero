@@ -4,7 +4,8 @@
 #
 #   make testar-voltar
 #
-# Confere tambem que o make atualizar recusa com chamado aberto.
+# Confere tambem que o make atualizar recusa com chamado aberto e que desfazer (c=0) ou abrir de novo
+# um chamado guarda a resposta do aluno.
 #
 # Nao precisa do Docker: roda os scripts de verdade (semear.sh, conferir.sh, cenario.sh) numa copia
 # do curso, com um "docker" de mentira que executa os comandos numa pasta temporaria no lugar de
@@ -97,6 +98,24 @@ mkdir -p .cenarios; : > .cenarios/p1.aberto; echo primeira > .cenarios/p1.boot; 
 certo "aberto e nao resolvido: parar o Linux nao resolve" nao chamado p1
 : > .cenarios/p1.resolvido
 certo "ja resolvido: continua resolvido depois de voltar" chamado p1
+
+echo "  desfazer e abrir de novo um chamado"
+rm -rf .cenarios; J="$W/chamados/j3"
+abre() { bash scripts/cenario.sh abrir "$1" > "$T/saida" 2>&1; }
+tem()  { [ "$(cat "$1" 2>/dev/null)" = "$2" ]; }
+abre j3; echo "primeira" > "$J/sp.csv"; abre 0
+certo "desfazer guarda a resposta" tem "$J.anterior/sp.csv" primeira
+certo "desfazer diz onde ela ficou" grep -q 'ficou em chamados/j3.anterior' "$T/saida"
+certo "desfazer tira a pasta do chamado" test ! -e "$J"
+abre j3
+certo "abrir de novo comeca limpo" test -f "$J/vendas.csv" -a ! -e "$J/sp.csv"
+abre 0
+certo "sem mudanca, nada novo e guardado" test ! -e "$J.anterior2"
+abre j3; echo "segunda" > "$J/sp.csv"; abre j3
+certo "abrir por cima guarda a resposta" tem "$J.anterior2/sp.csv" segunda
+certo "a primeira resposta guardada fica como estava" tem "$J.anterior/sp.csv" primeira
+abre p3; chmod +x "$W/chamados/p3/backup.sh"; abre 0
+certo "so a permissao mudou: tambem guarda" test -x "$W/chamados/p3.anterior/backup.sh"
 
 echo "  make atualizar"
 atualizar() { make --no-print-directory atualizar >/dev/null 2>&1; }

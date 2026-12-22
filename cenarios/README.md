@@ -13,7 +13,8 @@ comandos dentro do seu Linux), `tem_arq`, `tem_dir`, `executavel`, `md5_de`, `md
 Regras:
 
 * O problema de cada chamado aparece em `/trabalho/chamados/<c>/`, dentro do container. O `abrir.sh`
-  cria, o `desfazer.sh` apaga. Os dados do curso (`/curso`) são montados só para leitura: o aluno
+  cria, o `desfazer.sh` apaga. Antes de desfazer ou de abrir de novo, o `cenario.sh` guarda o que o
+  aluno mudou em `/trabalho/chamados/<c>.anterior` (depois `.anterior2`...), nunca por cima de outra. Os dados do curso (`/curso`) são montados só para leitura: o aluno
   não consegue estragá-los.
 * O repositório do curso nunca ganha commit do aluno: o trabalho dele fica no volume `/trabalho`
   (dentro do Linux), não no repositório. Só `.cenarios/` (o estado dos chamados) fica de fora, no
