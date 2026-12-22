@@ -39,4 +39,7 @@ Com o Linux no ar (`make subir`):
 * `make testar-dicas`: a dica 3 é a receita, em blocos `bash` que, rodados dentro do seu Linux na
   pasta do chamado, resolvem. O teste segue cada uma ao pé da letra e confere.
 
+* `make testar-voltar` (não precisa do Linux no ar): parar e subir de novo não recria, não apaga e não
+  reprova o que o aluno já fez, inclusive quem começou numa versão anterior do curso.
+
 Os testes guardam o seu trabalho (`/trabalho` e `.cenarios/`) e devolvem no fim.

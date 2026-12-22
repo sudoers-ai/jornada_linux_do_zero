@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# ==========================================================================
+# (manutencao) parar e voltar nao estraga o trabalho do aluno:
+#
+#   make testar-voltar
+#
+# Nao precisa do Docker: roda os scripts de verdade (semear.sh, conferir.sh, cenario.sh) numa copia
+# do curso, com um "docker" de mentira que executa os comandos numa pasta temporaria no lugar de
+# /trabalho. O seu Linux e o seu trabalho nao sao tocados.
+# ==========================================================================
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+mkdir -p "$T/curso" "$T/bin" "$T/trabalho"
+cp -R scripts trilha cenarios dados "$T/curso/"
+cat > "$T/bin/docker" <<'FALSO'
+#!/usr/bin/env bash
+case "$1" in
+  inspect) case "$*" in *StartedAt*) cat "$FALSO_T/boot" ;; *) echo running/healthy ;; esac ;;
+  exec)    for c in "$@"; do :; done     # o comando e o ultimo argumento
+           c=${c//\/trabalho/$FALSO_T/trabalho}; c=${c//\/curso\//$FALSO_T/curso/dados/}
+           cd "$FALSO_T/trabalho" && exec bash -c "$c" ;;
+esac
+FALSO
+chmod +x "$T/bin/docker"
+export FALSO_T="$T" PATH="$T/bin:$PATH"
+echo primeira > "$T/boot"
+W="$T/trabalho"; cd "$T/curso" || exit 1
+
+falhas=0
+certo()  { if "${@:2}"; then echo "  ✅ $1"; else echo "  ❌ $1"; falhas=$((falhas + 1)); fi; }
+nao()    { ! "$@"; }
+passa()  { bash scripts/conferir.sh "$1" >/dev/null 2>&1; }
+chamado() { bash scripts/cenario.sh conferir "$1" >/dev/null 2>&1; }
+subir()  { bash scripts/semear.sh; }
+zerar()  { rm -rf "$W"; mkdir "$W"; }
+arrumar() { mkdir "$W/csv" "$W/logs"; mv "$W"/baixados/*.csv "$W/csv/"; mv "$W"/baixados/*.log "$W/logs/"; }
+retrato() { (cd "$W" && find . -type f ! -name '.semea*' -exec md5sum {} + | sort -k2); }
+igual()  { [ "$(retrato)" = "$1" ]; }
+
+echo "  primeira vez"
+subir
+certo "semeia baixados/ e semicolon/" test -f "$W/baixados/vendas_jan.csv" -a -f "$W/baixados/leia-me.txt" -a -f "$W/semicolon/c.csv"
+certo "a etapa 1 reprova sem nada feito" nao passa 1
+
+echo "  parar e voltar"
+arrumar
+certo "a etapa 1 passa" passa 1
+rm "$W/baixados/leia-me.txt" "$W/semicolon/c.csv"; echo "minha linha" >> "$W/semicolon/a.csv"
+antes=$(retrato); subir; subir
+certo "nada seu e recriado, apagado nem mudado" igual "$antes"
+certo "a etapa 1 continua passando" passa 1
+rm -rf "$W/baixados" "$W/semicolon"
+antes=$(retrato); subir
+certo "a pasta que voce apagou nao volta" igual "$antes"
+
+echo "  recomecar do zero (make limpar apaga a pasta toda)"
+zerar; subir
+certo "semeia de novo" test -f "$W/baixados/carga.log" -a -f "$W/semicolon/a.csv"
+
+echo "  quem usou cp no lugar de mv"
+mkdir "$W/csv" "$W/logs"; touch -t 202601010000 "$W"/baixados/*
+cp "$W"/baixados/*.csv "$W/csv/"; cp "$W/baixados/carga.log" "$W/logs/"
+certo "a etapa 1 reprova" nao passa 1
+subir
+certo "a etapa 1 reprova depois de voltar" nao passa 1
+
+echo "  quem comecou antes da marca e atualiza"
+zerar; cp -R dados/inicio "$W/baixados"; cp -R dados/semicolon "$W/semicolon"
+antes=$(retrato); subir
+certo "sem nada feito: nada muda" igual "$antes"
+rm -f "$W/.semeado"; arrumar
+antes=$(retrato); subir
+certo "etapa 1 feita: nada e recriado" igual "$antes"
+certo "etapa 1 feita: passa" passa 1
+rm -f "$W/.semeado"; touch -t 202601010000 "$W"/csv/* "$W"/logs/*
+cp dados/inicio/*.csv dados/inicio/*.log "$W/baixados/"      # o que o make subir antigo recriava
+certo "etapa 1 feita e arquivos ja recriados: passa antes do make subir" passa 1
+antes=$(retrato); subir
+certo "etapa 1 feita e arquivos ja recriados: nada e apagado" igual "$antes"
+certo "etapa 1 feita e arquivos ja recriados: passa depois do make subir" passa 1
+echo "nova,linha" >> "$W/baixados/vendas_jan.csv"
+certo "um arquivo diferente solto em baixados/ ainda reprova" nao passa 1
+
+echo "  primeira vez interrompida no meio"
+zerar; mkdir "$W/baixados"; : > "$W/.semeando"; cp dados/inicio/carga.log "$W/baixados/"
+subir
+certo "o proximo make subir termina" test -f "$W/baixados/vendas_fev.csv" -a -f "$W/semicolon/b.csv" -a -f "$W/.semeado"
+
+echo "  chamado p1 (o processo some quando o Linux para)"
+mkdir -p .cenarios; : > .cenarios/p1.aberto; echo primeira > .cenarios/p1.boot; echo segunda > "$T/boot"
+certo "aberto e nao resolvido: parar o Linux nao resolve" nao chamado p1
+: > .cenarios/p1.resolvido
+certo "ja resolvido: continua resolvido depois de voltar" chamado p1
+
+echo
+if [ "$falhas" -gt 0 ]; then echo "❌ $falhas problema(s) ao parar e voltar."; exit 1; fi
+echo "✅ parar e voltar testado."
