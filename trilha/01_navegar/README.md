@@ -93,7 +93,7 @@ make conferir e=1
 ## Antes de seguir
 
 Saída esperada: **✅ Etapa 1 conferida**. A conferência olha a sua pasta `/trabalho` por dentro. Na
-Jornada, o **Conferir** da tela **Meu trabalho** roda este mesmo comando.
+Jornada, o **Conferir** da tela **Meu trabalho** roda este mesmo comando, e é ele que conta para a entrega.
 
 ---
 
