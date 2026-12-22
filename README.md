@@ -33,7 +33,7 @@ Como nos Primeiros passos, use o **Ubuntu do WSL2**, e não o PowerShell. Se ain
 PowerShell como administrador, rode `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar.
 Dentro dele: `sudo apt update && sudo apt install -y git make`. Para o Docker, instale o **Docker
 Desktop** e, nas configurações dele, ligue a **integração com o WSL2** (*Settings → Resources → WSL
-integration*). Clone o repositório na sua pasta do Ubuntu (`~`), e não em `/mnt/c`: lá tudo fica
+integration*). Clone o repositório na pasta `~/jornada` do Ubuntu, e não em `/mnt/c`: lá tudo fica
 lento.
 
 ### 🐧 Estou no Linux ou no Mac
@@ -47,12 +47,16 @@ Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-starte
 
 ## ▶️ Começando em 5 minutos
 
-**1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
+**1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal, uma linha de cada vez:
 
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_linux_do_zero.git
 cd jornada_linux_do_zero
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 **2. Instale as ferramentas da Jornada** (só na primeira vez):
 
