@@ -47,7 +47,13 @@ retrato() {   # os arquivos da pasta, com conteudo e permissao
 }
 guardar() {   # copia a pasta para <c>.anterior (.anterior2, .anterior3...), nunca por cima de outra
   local c="$1" destino n=2
-  [ "${GUARDAR_VERSAO:-sim}" = sim ] && linux_no_ar && tem_dir "$(dir_chamado "$c")" || return 0
+  [ "${GUARDAR_VERSAO:-sim}" = sim ] || return 0
+  precisa_linux      # subindo, o Linux ja aceita apagar: sem poder copiar antes, nao se mexe em nada
+  case "$(labq "if [ -d '$(dir_chamado "$c")' ]; then echo tem; else echo nao; fi")" in
+    tem) ;;
+    nao) return 0 ;;
+    *)   recusa "Não consegui olhar a pasta chamados/$c. Nada foi apagado." ;;
+  esac
   [ "$(retrato "$c")" != "$(cat "$ESTADO/$c.inicial" 2>/dev/null)" ] || return 0
   destino="$c.anterior"
   while labq "[ -e '/trabalho/chamados/$destino' ]"; do destino="$c.anterior$n"; n=$((n + 1)); done

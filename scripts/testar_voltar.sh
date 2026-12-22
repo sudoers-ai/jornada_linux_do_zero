@@ -20,7 +20,7 @@ cat > "$T/bin/docker" <<'FALSO'
 #!/usr/bin/env bash
 echo "$*" >> "$FALSO_T/chamadas"
 case "$1" in
-  inspect) case "$*" in *StartedAt*) cat "$FALSO_T/boot" ;; *) echo running/healthy ;; esac ;;
+  inspect) case "$*" in *StartedAt*) cat "$FALSO_T/boot" ;; *) cat "$FALSO_T/estado" ;; esac ;;
   exec)    for c in "$@"; do :; done     # o comando e o ultimo argumento
            c=${c//\/trabalho/$FALSO_T/trabalho}; c=${c//\/curso\//$FALSO_T/curso/dados/}
            cd "$FALSO_T/trabalho" && exec bash -c "$c" ;;
@@ -30,7 +30,7 @@ FALSO
 printf '#!/bin/sh\nexit 1\n' > "$T/bin/pgrep"
 chmod +x "$T/bin/docker" "$T/bin/pgrep"
 export FALSO_T="$T" PATH="$T/bin:$PATH"
-echo primeira > "$T/boot"
+echo primeira > "$T/boot"; echo running/healthy > "$T/estado"
 W="$T/trabalho"; cd "$T/curso" || exit 1
 
 falhas=0
@@ -99,9 +99,36 @@ certo "aberto e nao resolvido: parar o Linux nao resolve" nao chamado p1
 : > .cenarios/p1.resolvido
 certo "ja resolvido: continua resolvido depois de voltar" chamado p1
 
-echo "  desfazer e abrir de novo um chamado"
+echo "  a primeira copia falha (disco cheio, por exemplo)"
+zerar
+liga() { bash scripts/subir.sh > "$T/saida" 2>&1; }
+printf '#!/bin/sh\necho pela metade > baixados/carga.log\necho "cp: sem espaco" >&2\nexit 1\n' > "$T/bin/cp"; chmod +x "$T/bin/cp"
+certo "o make subir sai com erro" nao liga
+certo "nao diz que o Linux esta no ar" nao grep -q 'Linux no ar' "$T/saida"
+certo "diz o motivo" grep -q 'cp: sem espaco' "$T/saida"
+rm "$T/bin/cp"
+certo "o proximo make subir termina" liga
+certo "e nenhum arquivo ficou pela metade" cmp -s dados/inicio/carga.log "$W/baixados/carga.log"
+
+echo "  desfazer com o Linux ainda subindo, ou parado"
 rm -rf .cenarios; J="$W/chamados/j3"
 abre() { bash scripts/cenario.sh abrir "$1" > "$T/saida" 2>&1; }
+abre j3; echo "minha" > "$J/sp.csv"
+for e in running/starting exited/; do
+  echo "$e" > "$T/estado"
+  certo "$e: recusa" nao abre 0
+  certo "$e: nada e apagado e o chamado segue aberto" test -f "$J/sp.csv" -a -f .cenarios/j3.aberto
+done
+echo running/starting > "$T/estado"; abre 0
+certo "subindo: a mensagem diz para esperar" grep -q 'ainda está subindo' "$T/saida"
+echo running/healthy > "$T/estado"; abre 0
+certo "pronto: desfaz e guarda" test -f "$J.anterior/sp.csv" -a ! -e "$J"
+rm -rf "$W/chamados" .cenarios; echo exited/ > "$T/estado"
+certo "sem chamado aberto, nao precisa do Linux" abre 0
+echo running/healthy > "$T/estado"
+
+echo "  desfazer e abrir de novo um chamado"
+rm -rf .cenarios
 tem()  { [ "$(cat "$1" 2>/dev/null)" = "$2" ]; }
 abre j3; echo "primeira" > "$J/sp.csv"; abre 0
 certo "desfazer guarda a resposta" tem "$J.anterior/sp.csv" primeira
