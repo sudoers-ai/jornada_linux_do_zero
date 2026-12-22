@@ -4,6 +4,8 @@
 #
 #   make testar-voltar
 #
+# Confere tambem que o make atualizar recusa com chamado aberto.
+#
 # Nao precisa do Docker: roda os scripts de verdade (semear.sh, conferir.sh, cenario.sh) numa copia
 # do curso, com um "docker" de mentira que executa os comandos numa pasta temporaria no lugar de
 # /trabalho. O seu Linux e o seu trabalho nao sao tocados.
@@ -12,9 +14,10 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/curso" "$T/bin" "$T/trabalho"
-cp -R scripts trilha cenarios dados "$T/curso/"
+cp -R scripts trilha cenarios dados Makefile liga.mk liga.versao docker-compose.yml "$T/curso/"
 cat > "$T/bin/docker" <<'FALSO'
 #!/usr/bin/env bash
+echo "$*" >> "$FALSO_T/chamadas"
 case "$1" in
   inspect) case "$*" in *StartedAt*) cat "$FALSO_T/boot" ;; *) echo running/healthy ;; esac ;;
   exec)    for c in "$@"; do :; done     # o comando e o ultimo argumento
@@ -92,6 +95,20 @@ mkdir -p .cenarios; : > .cenarios/p1.aberto; echo primeira > .cenarios/p1.boot; 
 certo "aberto e nao resolvido: parar o Linux nao resolve" nao chamado p1
 : > .cenarios/p1.resolvido
 certo "ja resolvido: continua resolvido depois de voltar" chamado p1
+
+echo "  make atualizar"
+atualizar() { make --no-print-directory atualizar >/dev/null 2>&1; }
+baixou()    { grep -q 'compose pull' "$T/chamadas"; }
+rm -rf .cenarios; mkdir .cenarios; : > .cenarios/j1.aberto
+printf 'FAMILIA=antiga\nMOMENTO=antigo\n' > .liga.lock; : > "$T/chamadas"
+certo "com chamado aberto: recusa" nao atualizar
+certo "com chamado aberto: a versao fixada nao muda" grep -q '^FAMILIA=antiga$' .liga.lock
+certo "com chamado aberto: nada e baixado" nao baixou
+: > .cenarios/j1.resolvido
+certo "com o chamado resolvido: atualiza" atualizar
+certo "com o chamado resolvido: a versao fixada muda" nao grep -q '^FAMILIA=antiga$' .liga.lock
+rm -rf .cenarios
+certo "sem chamado: atualiza" atualizar
 
 echo
 if [ "$falhas" -gt 0 ]; then echo "❌ $falhas problema(s) ao parar e voltar."; exit 1; fi

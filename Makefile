@@ -18,6 +18,18 @@ LIGA_SERVICO_BANCO := linux
 LIGA_CMD_MOMENTO   := cat dados/.momento 2>/dev/null
 include liga.mk
 
+# O make atualizar do liga.mk procura chamado aberto em .cenarios.json; este curso guarda os chamados
+# em .cenarios/. Este pre-requisito roda antes da receita dele: com chamado aberto e nao resolvido,
+# recusa sem trocar nada. (O liga.mk e copia fiel da peca comum: nao se edita aqui.)
+.PHONY: sem-chamado-aberto
+atualizar: sem-chamado-aberto
+sem-chamado-aberto:
+	@for a in .cenarios/*.aberto; do \
+	  [ -e "$$a" ] || continue; \
+	  [ -e "$${a%.aberto}.resolvido" ] && continue; \
+	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	done
+
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
 CONTAINER := linux_do_zero
