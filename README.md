@@ -114,7 +114,7 @@ leitura). Para sair, `exit`. Nada do que você fizer aqui sai para fora do conta
 * `make status`: o seu Linux, as etapas feitas, os chamados e o próximo passo.
 * `make conferir e=N`: confere a etapa N, item por item. A última linha diz o que falta.
 
-Para a entrega contar, clique em **Conferir** no app da Jornada. O `make conferir` no terminal serve para você ver o que falta.
+Para a entrega contar, clique em **Conferir** no app da Jornada. O `make conferir` no terminal serve para você ver o que falta. No fim, em **Meu trabalho**, clique em **Entregar**, depois em **Copiar a chave**, e cole a chave no grupo da Liga, e não no privado do Oráculo.
 
 ## 🚨 Chamados do dia a dia
 
