@@ -3,3 +3,6 @@
 
 # a trava de versao fixada neste computador (do liga.mk): nao vai para o git
 .liga.lock
+
+# gerado pelo liga.mk (familia e momento), para o docker compose: nao vai para o git
+.env
