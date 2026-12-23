@@ -16,6 +16,7 @@ lista=${1:-j1 j2 j3 p1 p2 p3 s1 s2 s3}
 CERCA='```'
 guarda=$(mktemp -d); [ -e .cenarios ] && cp -a .cenarios "$guarda/"
 bash scripts/cenario.sh abrir 0 >/dev/null
+export GUARDAR_VERSAO=nao      # daqui em diante as respostas sao do teste, e nao do aluno
 falhas=0
 for c in $lista; do
   [ -f "cenarios/$c/dica3.md" ] || { echo "❌ $c: não tem cenarios/$c/dica3.md"; falhas=$((falhas + 1)); continue; }

@@ -13,6 +13,6 @@ if ! docker compose version >/dev/null 2>&1; then
 fi
 docker compose up -d || { echo; echo -e "${R}❌ O Docker não conseguiu subir o seu Linux.${F} Leia a mensagem acima."; exit 1; }
 bash scripts/esperar.sh || exit 1
-bash scripts/semear.sh
+bash scripts/semear.sh || exit 1
 echo
 echo -e "${V}✅ Linux no ar.${F} Entre com make terminal. A trilha começa em trilha/01_navegar/README.md"

@@ -23,6 +23,7 @@ fal() { echo "  ❌ $*"; falhas=$((falhas + 1)); }
 ultima() { sed 's/\x1b\[[0-9;]*m//g' | grep -v '^make' | grep -v '^\s*$' | tail -1; }
 
 bash scripts/cenario.sh abrir 0 >/dev/null
+export GUARDAR_VERSAO=nao      # daqui em diante as respostas sao do teste, e nao do aluno
 for c in j1 j2 j3 p1 p2 p3 s1 s2 s3; do
   [ -d "cenarios/$c" ] || continue
   for f in chamado.md dica1.md dica2.md dica3.md abrir.sh desfazer.sh conferir.sh; do

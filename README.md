@@ -33,12 +33,13 @@ Como nos Primeiros passos, use o **Ubuntu do WSL2**, e não o PowerShell. Se ain
 PowerShell como administrador, rode `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar.
 Dentro dele: `sudo apt update && sudo apt install -y git make`. Para o Docker, instale o **Docker
 Desktop** e, nas configurações dele, ligue a **integração com o WSL2** (*Settings → Resources → WSL
-integration*). Clone o repositório na sua pasta do Ubuntu (`~`), e não em `/mnt/c`: lá tudo fica
+integration*). Clone o repositório na pasta `~/jornada` do Ubuntu, e não em `/mnt/c`: lá tudo fica
 lento.
 
 ### 🐧 Estou no Linux ou no Mac
 
-Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-started`). Mac:
+Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-started`). Para usar o
+Docker sem `sudo`: `sudo usermod -aG docker $USER`, e depois saia da sua sessão e entre de novo. Mac:
 `xcode-select --install` traz o `git` e o `make`, e instale o **Docker Desktop**.
 
 > **Espaço e memória:** o seu Linux usa a imagem `liga-linux` da Jornada (~210 MB em disco, baixada
@@ -47,14 +48,24 @@ Linux: `sudo apt install -y git make` e instale o Docker (`docker.com/get-starte
 
 ## ▶️ Começando em 5 minutos
 
-**1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
+**1. Baixe este repositório.** Na sua Jornada, clique em **Instalar** em **Linux do zero** e depois em
+**Abrir**. Prefere o terminal, em vez do clique? Abra outra janela (no Windows, o **Ubuntu**, pelo
+menu Iniciar, e não o PowerShell) e digite, uma linha de cada vez:
 
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_linux_do_zero.git
 cd jornada_linux_do_zero
 ```
 
-**2. Instale as ferramentas da Jornada** (só na primeira vez):
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_linux_do_zero ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_linux_do_zero` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
+**2. Instale as ferramentas da Jornada** (só na primeira vez). Se clicou em **Instalar**, você não
+precisa do `git clone`: digite no terminal da disciplina, dentro da Jornada. Se baixou pelo terminal,
+continue na janela do passo 1 (no Windows, o **Ubuntu**). Todos os comandos `make` são nesse lugar:
 
 ```bash
 make instalar
@@ -103,6 +114,8 @@ leitura). Para sair, `exit`. Nada do que você fizer aqui sai para fora do conta
 * `make status`: o seu Linux, as etapas feitas, os chamados e o próximo passo.
 * `make conferir e=N`: confere a etapa N, item por item. A última linha diz o que falta.
 
+Para a entrega contar, clique em **Conferir** no app da Jornada. O `make conferir` no terminal serve para você ver o que falta. No fim, em **Meu trabalho**, clique em **Entregar**, depois em **Copiar a chave**, e cole a chave no grupo da Liga, e não no privado do Oráculo. O Cogno pode fazer uma pergunta: segure a mensagem dele, toque em **Responder** e mande só a letra. Depois ele devolve o crédito (começa com `CREDITO-`): copie a mensagem inteira e cole no campo **Código do Cogno**, em **Meu trabalho**.
+
 ## 🚨 Chamados do dia a dia
 
 Depois da trilha, os chamados: alguém da Liga pede algo, e o problema aparece **no seu Linux**, na
@@ -127,7 +140,7 @@ com dados:
 | `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
 | `make dica c=j1` | a próxima dica (são 3: onde olhar, o que fazer, como resolver) |
 | `make conferir c=j1` | resolveu? |
-| `make cenario c=0` | desfaz os chamados abertos (o que você criou continua lá) |
+| `make cenario c=0` | desfaz os chamados abertos (o que você mudou fica guardado em `chamados/j1.anterior`) |
 
 > 📺 Para o `p1` (processos): [Linux (4.44) - Analisando processos e recursos](https://www.youtube.com/watch?v=eJo3sgCv7aY&list=PLD3-a_5KsN3lcgeIpwvuh5MgDvySw6nsC) (7 min).
 

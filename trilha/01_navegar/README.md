@@ -83,6 +83,10 @@ Em `csv/` devem estar os dois `.csv`; em `logs/`, o `carga.log`; e `baixados/` f
 > **Se deu errado:** "No such file or directory" quer dizer que o caminho está errado. Veja onde você
 > está com `pwd` e o que tem ali com `ls`. Se copiou em vez de mover (usou `cp`), apague o que
 > ficou em `baixados/` com `rm baixados/vendas_jan.csv`.
+>
+> **Apagou um arquivo sem querer?** O original continua em `/curso/inicio`. Veja os nomes com
+> `ls /curso/inicio` e, em `/trabalho`, copie o que falta de volta: `cp /curso/inicio/<arquivo> baixados/`,
+> com o nome do arquivo no lugar de `<arquivo>`. Depois, siga o passo 4 com ele.
 
 **5. Saia e confira.** Digite `exit` para sair do Linux e, no terminal de sempre:
 
@@ -93,7 +97,7 @@ make conferir e=1
 ## Antes de seguir
 
 Saída esperada: **✅ Etapa 1 conferida**. A conferência olha a sua pasta `/trabalho` por dentro. Na
-Jornada, o **Conferir** da tela **Meu trabalho** roda este mesmo comando.
+Jornada, o **Conferir** da tela **Meu trabalho** roda este mesmo comando, e só o clique nesse botão conta para a entrega.
 
 ---
 

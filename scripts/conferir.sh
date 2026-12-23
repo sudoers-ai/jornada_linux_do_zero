@@ -26,8 +26,17 @@ else
       if [ "$(md5_de "/trabalho/logs/carga.log")" = "$(md5_de "/curso/inicio/carga.log")" ] && [ -n "$(md5_de "/trabalho/logs/carga.log")" ]; then
         passou "logs/carga.log está na pasta logs/, inteiro"
       else falhou "falta logs/carga.log na pasta logs/ (mova o .log de baixados/ para logs/)"; ok=0; fi
-      sobra=$(labq "ls /trabalho/baixados/*.csv /trabalho/baixados/*.log 2>/dev/null | wc -l | tr -d ' '")
-      if [ "$ok" = 1 ] && [ "${sobra:-0}" = 0 ]; then passou "a pasta baixados/ não tem mais .csv nem .log soltos"
+      # antes, o make subir recriava em baixados/ o que o aluno ja tinha movido. Essa copia nao conta
+      # contra ele: e igual a do curso e a que esta no destino, e mais NOVA que a do destino (quem usou
+      # cp no lugar de mv tem o contrario: a do destino e a mais nova).
+      soltos=$(labq 'cd /trabalho/baixados || exit 0
+        for f in *.csv *.log; do
+          [ -e "$f" ] || continue
+          case "$f" in *.csv) d="/trabalho/csv/$f" ;; *) d="/trabalho/logs/$f" ;; esac
+          if [ "$f" -nt "$d" ] && [ -f "$d" ] && cmp -s "$f" "$d" && cmp -s "$f" "/curso/inicio/$f"; then echo recriado; else echo sobra; fi
+        done')
+      sobra=$(printf '%s\n' "$soltos" | grep -c '^sobra$')
+      if [ "$ok" = 1 ] && [ -z "$soltos" ]; then passou "a pasta baixados/ não tem mais .csv nem .log soltos"
       elif [ "${sobra:-0}" != 0 ]; then falhou "ainda há .csv ou .log em baixados/: use mv (mover), não cp (copiar)"; fi
       ;;
     2)

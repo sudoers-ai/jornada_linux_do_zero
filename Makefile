@@ -18,12 +18,24 @@ LIGA_SERVICO_BANCO := linux
 LIGA_CMD_MOMENTO   := cat dados/.momento 2>/dev/null
 include liga.mk
 
+# O make atualizar do liga.mk procura chamado aberto em .cenarios.json; este curso guarda os chamados
+# em .cenarios/. Este pre-requisito roda antes da receita dele: com chamado aberto e nao resolvido,
+# recusa sem trocar nada. (O liga.mk e copia fiel da peca comum: nao se edita aqui.)
+.PHONY: sem-chamado-aberto
+atualizar: sem-chamado-aberto
+sem-chamado-aberto:
+	@for a in .cenarios/*.aberto; do \
+	  [ -e "$$a" ] || continue; \
+	  [ -e "$${a%.aberto}.resolvido" ] && continue; \
+	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	done
+
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
 CONTAINER := linux_do_zero
 
 .PHONY: guarda-apagar ajuda subir parar terminal conferir status limpar cenario dica cenarios \
-        testar-trilha testar-cenarios testar-dicas testar-docs \
+        testar-trilha testar-cenarios testar-dicas testar-docs testar-voltar \
         testar-sem-solucao testar-com-solucao
 
 ajuda:       ## mostra esta ajuda
@@ -80,6 +92,9 @@ testar-cenarios:   ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA 
 testar-dicas:      ## (manutencao) segue a dica 3 de cada chamado ao pe da letra e confere (c=s1 so um)
 	@bash scripts/testar_dicas.sh $(c)
 
+testar-voltar:     ## (manutencao) parar e subir de novo nao recria, nao apaga e nao reprova o que ja foi feito (sem Docker)
+	@bash scripts/testar_voltar.sh
+
 # Guarda: a prova publica apaga e refaz o seu trabalho (chamados/, .cenarios/ e a pasta /trabalho do laboratório) para testar do zero.
 # So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
 guarda-apagar:
@@ -91,6 +106,7 @@ guarda-apagar:
 testar-sem-solucao: guarda-apagar subir   ## (provas) as etapas e os chamados reprovam sem resposta + a sentinela
 	@bash scripts/testar_trilha.sh
 	@bash scripts/testar_cenarios.sh
+	@$(MAKE) --no-print-directory testar-voltar
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: subir   ## (provas privadas) com SOLUCOES=<pasta>: as solucoes aprovam
